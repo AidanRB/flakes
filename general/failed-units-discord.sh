@@ -6,6 +6,9 @@ if (( $# != 1)); then
   exit 2
 fi
 
+# sleep for 30 seconds to allow systemd to finish starting units
+sleep 30
+
 WEBHOOK_FILE=$1
 
 if [[ ! -r "$WEBHOOK_FILE" ]]; then
@@ -20,12 +23,14 @@ FAILED_UNITS=$(
     awk '{print $1}'
 )
 
+HOSTNAME_VALUE=$(hostname)
+
 if [[ -n "$FAILED_UNITS" ]]; then
   PAYLOAD=$(
     jq -n \
-      --arg username "$(hostname)" \
-      --arg content "**Failed units**\n${FAILED_UNITS}" \
-      '{username: $username, content: $content}'
+      --arg username "$HOSTNAME_VALUE" \
+      --arg units "$FAILED_UNITS" \
+      '{username: $username, content: ("# Failed units\n" + $units)}'
   )
 
   curl --fail-with-body --silent --show-error \

@@ -14,6 +14,7 @@ let
       pkgs.curl
       pkgs.gawk
       pkgs.jq
+      pkgs.hostname-debian
       pkgs.systemd
     ];
     text = builtins.readFile ./failed-units-discord.sh;
