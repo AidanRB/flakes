@@ -37,6 +37,10 @@
       ...
     }@inputs:
     {
+      nixosModules = {
+        failedUnitsDiscord = ./general/failed-units-discord.nix;
+        default = ./general/failed-units-discord.nix;
+      };
 
       nixosConfigurations = {
         gnomebook = nixpkgs.lib.nixosSystem {
@@ -181,6 +185,7 @@
           };
           modules = [
             copyparty.nixosModules.default
+            self.nixosModules.failedUnitsDiscord
             ./hardware/base/base.nix
             ./hardware/base/home-assistant.nix
             ./general/kvm.nix

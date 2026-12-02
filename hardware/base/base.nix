@@ -149,6 +149,11 @@
       port = 3001;
     };
 
+    postgresql = {
+      enable = true;
+      package = pkgs.postgresql_18;
+    };
+
     nextcloud = {
       enable = true;
       package = pkgs.nextcloud35;
@@ -167,31 +172,31 @@
       };
     };
 
-    actual = {
-      # enable = true;
-      settings.port = 3002;
-    };
+    # actual = {
+    #   # enable = true;
+    #   settings.port = 3002;
+    # };
 
-    firefly-iii = {
-      enable = true;
-      enableNginx = true;
-      virtualHost = "bgt.bennett.place";
-      settings = {
-        APP_URL = "https://bgt.bennett.place";
-        APP_KEY_FILE = "/var/src/secrets/firefly_app_key";
-      };
-    };
+    # firefly-iii = {
+    #   enable = true;
+    #   enableNginx = true;
+    #   virtualHost = "bgt.bennett.place";
+    #   settings = {
+    #     APP_URL = "https://bgt.bennett.place";
+    #     APP_KEY_FILE = "/var/src/secrets/firefly_app_key";
+    #   };
+    # };
 
-    firefly-iii-data-importer = {
-      enable = true;
-      enableNginx = true;
-      virtualHost = "imp-bgt.bennett.place";
-      settings = {
-        LOG_CHANNEL = "syslog";
-        FIREFLY_III_ACCESS_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiMmMzZTc4ODE3YmY1MjcxNTNjOGUxMTUzNWE4ZWM5YTIzZDk3OGZlYjZmODk1NDVjMmRhN2Q3ZGJmNTdkNGU5MzA3MWMwNDc1NmE4ODJjMmEiLCJpYXQiOjE3NzcyMjM1MzkuMTI2MDAzLCJuYmYiOjE3NzcyMjM1MzkuMTI2MDA2LCJleHAiOjE4MDg3NTk1MzkuMDg3MTExLCJzdWIiOiIxIiwic2NvcGVzIjpbXX0.lw0xqVXbQChQAKRz49TdYsf0N5lVGmolx5GV3ltdweNKXhPpBJYO4wEX8JGElguPX3nFuhNKYe7OObpByhjwnxhy1VhxFY8ltzFG408MSSzYq8QMUaXpQE-9Fo-vgi0eHVtq3md-l5n_6nzUt9V3uXHvZAnDqPFcstmqfwWkoUxUC8xAN0xJeBcbboV2i1Tj9uawIuvAvVYU8-latLyGvNozHaBHORTwrZAdSeFaF499tiBll5nRgC4reqN4F3yZLISp4d9bpMtQ9QLcuASyTBkplDE4uNee_MYBl4XKCn9zuUrJrq7vQ87RS_iR4UosaIhomf-O3igeUJL_fLNiwvO4vaWdW5cD11wXf48t9uphUPJj-B67DmmLuL1grgGzsvcWEFLRYXdOzPdFVLNLHi2Q_AIsQ51HhaNtthgfBdDpWN9u6tk8H87FIol3as5YYiE7mXoU3ViEajOfnk9hYj40dtG4YgdBf4ZOTfwl142WRNVir3cDN4G6Lsl7WpPHZZPc19CCIy9KuH81hP3PmV9oZUIoUZ72tz3q_Chi_36JemNGCaVxzVgsxm6AB6WMfxInAZ0jfFYYcufGC5DFu59igDIGH-BTFu8ccoV4pBHMzB-3hWEqvtkflSHnGMOQpOgU0x6MZsGG-8DQ8cN7mnlQMzXHE71seQQ8_zu6NzU";
-        FIREFLY_III_URL = "https://bgt.bennett.place";
-      };
-    };
+    # firefly-iii-data-importer = {
+    #   enable = true;
+    #   enableNginx = true;
+    #   virtualHost = "imp-bgt.bennett.place";
+    #   settings = {
+    #     LOG_CHANNEL = "syslog";
+    #     FIREFLY_III_ACCESS_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiMmMzZTc4ODE3YmY1MjcxNTNjOGUxMTUzNWE4ZWM5YTIzZDk3OGZlYjZmODk1NDVjMmRhN2Q3ZGJmNTdkNGU5MzA3MWMwNDc1NmE4ODJjMmEiLCJpYXQiOjE3NzcyMjM1MzkuMTI2MDAzLCJuYmYiOjE3NzcyMjM1MzkuMTI2MDA2LCJleHAiOjE4MDg3NTk1MzkuMDg3MTExLCJzdWIiOiIxIiwic2NvcGVzIjpbXX0.lw0xqVXbQChQAKRz49TdYsf0N5lVGmolx5GV3ltdweNKXhPpBJYO4wEX8JGElguPX3nFuhNKYe7OObpByhjwnxhy1VhxFY8ltzFG408MSSzYq8QMUaXpQE-9Fo-vgi0eHVtq3md-l5n_6nzUt9V3uXHvZAnDqPFcstmqfwWkoUxUC8xAN0xJeBcbboV2i1Tj9uawIuvAvVYU8-latLyGvNozHaBHORTwrZAdSeFaF499tiBll5nRgC4reqN4F3yZLISp4d9bpMtQ9QLcuASyTBkplDE4uNee_MYBl4XKCn9zuUrJrq7vQ87RS_iR4UosaIhomf-O3igeUJL_fLNiwvO4vaWdW5cD11wXf48t9uphUPJj-B67DmmLuL1grgGzsvcWEFLRYXdOzPdFVLNLHi2Q_AIsQ51HhaNtthgfBdDpWN9u6tk8H87FIol3as5YYiE7mXoU3ViEajOfnk9hYj40dtG4YgdBf4ZOTfwl142WRNVir3cDN4G6Lsl7WpPHZZPc19CCIy9KuH81hP3PmV9oZUIoUZ72tz3q_Chi_36JemNGCaVxzVgsxm6AB6WMfxInAZ0jfFYYcufGC5DFu59igDIGH-BTFu8ccoV4pBHMzB-3hWEqvtkflSHnGMOQpOgU0x6MZsGG-8DQ8cN7mnlQMzXHE71seQQ8_zu6NzU";
+    #     FIREFLY_III_URL = "https://bgt.bennett.place";
+    #   };
+    # };
 
     nginx = {
       recommendedGzipSettings = true;
@@ -216,15 +221,15 @@
           useACMEHost = "bennett";
         };
 
-        ${config.services.firefly-iii.virtualHost} = {
-          forceSSL = true;
-          useACMEHost = "bennett";
-        };
+        # ${config.services.firefly-iii.virtualHost} = {
+        #   forceSSL = true;
+        #   useACMEHost = "bennett";
+        # };
 
-        ${config.services.firefly-iii-data-importer.virtualHost} = {
-          forceSSL = true;
-          useACMEHost = "bennett";
-        };
+        # ${config.services.firefly-iii-data-importer.virtualHost} = {
+        #   forceSSL = true;
+        #   useACMEHost = "bennett";
+        # };
 
         "jf.bennett.place" = {
           forceSSL = true;
@@ -333,21 +338,21 @@
       ];
     };
 
-    keycloak = {
-      enable = true;
-      settings = {
-        hostname = "sso.bennett.place";
-        http-port = 3004;
-        https-port = 3005;
-        proxy-headers = "xforwarded";
-      };
-      database = {
-        type = "postgresql";
-        passwordFile = "/var/src/secrets/keycloakDatabasePassword";
-      };
-      sslCertificate = "/var/lib/acme/bennett/fullchain.pem";
-      sslCertificateKey = "/var/lib/acme/bennett/key.pem";
-    };
+    # keycloak = {
+    #   enable = true;
+    #   settings = {
+    #     hostname = "sso.bennett.place";
+    #     http-port = 3004;
+    #     https-port = 3005;
+    #     proxy-headers = "xforwarded";
+    #   };
+    #   database = {
+    #     type = "postgresql";
+    #     passwordFile = "/var/src/secrets/keycloakDatabasePassword";
+    #   };
+    #   sslCertificate = "/var/lib/acme/bennett/fullchain.pem";
+    #   sslCertificateKey = "/var/lib/acme/bennett/key.pem";
+    # };
 
     copyparty = {
       enable = true;
@@ -398,19 +403,28 @@
     };
   };
 
-  systemd.services.discordAssociate = {
-    wantedBy = [ "multi-user.target" ];
-    after = [ "network.target" ];
-    description = "highlights only Discord bot";
-    serviceConfig = {
-      WorkingDirectory = "/home/aidan/Documents/highlights";
-      ExecStart =
-        let
-          python = pkgs.python3.withPackages (ps: with ps; [ discordpy ]);
-        in
-        "${python.interpreter} /home/aidan/Documents/highlights/highlights.py";
-      Restart = "always";
+  services.failedUnitsDiscord = {
+    enable = true;
+    webhookFile = "/var/src/secrets/systemd-failure";
+    onFailureServices = [ "nixos-upgrade" ];
+  };
+
+  systemd.services = {
+    discordAssociate = {
+      wantedBy = [ "multi-user.target" ];
+      after = [ "network.target" ];
+      description = "highlights only Discord bot";
+      serviceConfig = {
+        WorkingDirectory = "/home/aidan/Documents/highlights";
+        ExecStart =
+          let
+            python = pkgs.python3.withPackages (ps: with ps; [ discordpy ]);
+          in
+          "${python.interpreter} /home/aidan/Documents/highlights/highlights.py";
+        Restart = "always";
+      };
     };
+
   };
 
   virtualisation.oci-containers = {
@@ -418,7 +432,10 @@
     containers.hermes-agent = {
       image = "nousresearch/hermes-agent:latest";
       pull = "newer";
-      cmd = [ "gateway" "run" ];
+      cmd = [
+        "gateway"
+        "run"
+      ];
       environmentFiles = [ "/var/src/secrets/hermes-env" ];
       environment = {
         HERMES_DASHBOARD = "1";
