@@ -22,7 +22,7 @@
     vlc
     resources
     remmina
-    bluebubbles
+    # bluebubbles
     blender
     # openscad-unstable
   ];

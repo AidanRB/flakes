@@ -271,14 +271,14 @@
           locations."/".proxyPass = "http://localhost:3210";
         };
 
-        "bluebubbles.bennett.place" = {
-          forceSSL = true;
-          useACMEHost = "bennett";
-          locations."/" = {
-            proxyPass = "http://macmini.linux.contact:1234";
-            proxyWebsockets = true;
-          };
-        };
+        # "bluebubbles.bennett.place" = {
+        #   forceSSL = true;
+        #   useACMEHost = "bennett";
+        #   locations."/" = {
+        #     proxyPass = "http://macmini.linux.contact:1234";
+        #     proxyWebsockets = true;
+        #   };
+        # };
       };
     };
 
@@ -294,7 +294,7 @@
           "ai.bennett.place" = "https://ai.bennett.place";
           "sso.bennett.place" = "https://sso.bennett.place";
           "ls.bennett.place" = "https://ls.bennett.place";
-          "bluebubbles.bennett.place" = "http://macmini.linux.contact:1234";
+          # "bluebubbles.bennett.place" = "http://macmini.linux.contact:1234";
         };
       };
     };
