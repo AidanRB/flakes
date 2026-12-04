@@ -151,6 +151,7 @@
   virtualisation.oci-containers.containers = {
     "homeassistant" = {
       autoStart = true;
+      pull = "newer";
       image = "ghcr.io/home-assistant/home-assistant:stable";
       volumes = [
         "home-assistant:/config"
@@ -163,6 +164,7 @@
 
     "zwave" = {
       autoStart = true;
+      pull = "newer";
       image = "zwavejs/zwave-js-ui";
       volumes = [
         "zwave-data:/usr/src/app/store"
@@ -177,6 +179,7 @@
 
     "esphome" = {
       autoStart = true;
+      pull = "newer";
       image = "ghcr.io/esphome/esphome";
       volumes = [
         "esphome-data:/config"
