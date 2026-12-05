@@ -46,22 +46,10 @@
     nerd-fonts.symbols-only
   ];
 
-  # flameshot stuff
-  xdg.portal = {
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-hyprland
-      xdg-desktop-portal-gtk
-    ];
-    config.common.default = [
-      "hyprland"
-      "gtk"
-    ];
-  };
-  environment.systemPackages = [
-    pkgs.grim
-  ];
-
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  home-manager.users.aidan.gtk.enable = lib.mkForce false;
+  home-manager.users.aidan = {
+    gtk.enable = lib.mkForce false;
+    wayland.windowManager.hyprland.systemd.enable = false;
+  };
 }
