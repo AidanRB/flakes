@@ -25,6 +25,7 @@
     # bluebubbles
     blender
     # openscad-unstable
+    anomaly-hex
   ];
 
   programs = {

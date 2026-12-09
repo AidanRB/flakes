@@ -305,7 +305,8 @@ hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd("walker --provider menus power"))
 hl.bind("PRINT", hl.dsp.exec_cmd("lumine-capture"))
 hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("pkill -SIGUSR1 -f gpu-screen-recorder"))
 hl.bind("SUPER + f", hl.dsp.exec_cmd("nautilus"))
-hl.bind("XF86Calculator", hl.dsp.exec_cmd("speedcrunch"))
+hl.bind("XF86Calculator", hl.dsp.global("anomaly.hex:dictation"))
+hl.bind("SHIFT + XF86Calculator", hl.dsp.exec_cmd("speedcrunch"))
 -- log out
 hl.bind("SUPER + m", hl.dsp.exec_cmd("uwsm stop"))
 
