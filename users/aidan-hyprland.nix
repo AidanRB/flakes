@@ -46,6 +46,17 @@
     nerd-fonts.symbols-only
   ];
 
+  xdg.portal = {
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gtk
+    ];
+    config.common.default = [
+      "hyprland"
+      "gtk"
+    ];
+  };
+
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   home-manager.users.aidan = {

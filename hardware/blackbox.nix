@@ -76,6 +76,7 @@
     qFlipper
     gcolor3
     dotnet-sdk_10
+    cloudflared
 
     # astra monitor
     pciutils
@@ -104,6 +105,7 @@
 
     tailscale.enable = true;
     openssh.enable = true;
+    cloudflared.enable = true;
 
     # hardware support
     ratbagd.enable = true;
