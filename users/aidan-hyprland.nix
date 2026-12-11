@@ -22,7 +22,6 @@
     hyprsunset
     hyprpaper
     hyprshutdown
-    gpu-screen-recorder
     walker
     elephant
     wiremix
@@ -34,6 +33,8 @@
   programs = {
     hyprlock.enable = true;
   };
+
+  programs.gpu-screen-recorder.enable = true;
 
   services = {
     playerctld.enable = true;
