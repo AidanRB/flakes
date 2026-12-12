@@ -1,3 +1,4 @@
+
 {
   config,
   pkgs,
@@ -265,7 +266,7 @@
           forceSSL = true;
           useACMEHost = "bennett";
           locations."/" = {
-            proxyPass = "http://127.0.0.1:9119";
+            proxyPass = "http://127.0.0.1:9120";
             proxyWebsockets = true;
           };
         };
