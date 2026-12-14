@@ -395,7 +395,10 @@
 
   security.acme = {
     acceptTerms = true;
-    defaults.email = "acme@bennett.place";
+    defaults = {
+      email = "acme@bennett.place";
+      server = "https://acme.zerossl.com/v2/DV90";
+    };
     certs.bennett = {
       domain = "*.bennett.place";
       dnsProvider = "cloudflare";
