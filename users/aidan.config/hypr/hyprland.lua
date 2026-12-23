@@ -377,6 +377,7 @@ hl.window_rule({
   },
   fullscreen = true,
   monitor = "DP-2",
+  confine_pointer = true,
 })
 
 hl.window_rule({
