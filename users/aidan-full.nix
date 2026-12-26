@@ -26,6 +26,7 @@
     blender
     # openscad-unstable
     anomaly-hex
+    gamescope
   ];
 
   programs = {
