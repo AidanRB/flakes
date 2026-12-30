@@ -53,6 +53,15 @@
             proxyWebsockets = true;
           };
         };
+
+        "ma.bennett.place" = {
+          forceSSL = true;
+          useACMEHost = "bennett";
+          locations."/" = {
+            proxyPass = "http://localhost:8095";
+            proxyWebsockets = true;
+          };
+        };
       };
     };
 
@@ -145,6 +154,13 @@
         uri = "tcp://0.0.0.0:10200";
         voice = "en_US-lessac-high";
       };
+    };
+
+    music-assistant = {
+      enable = true;
+      providers = [
+        "chromecast"
+      ];
     };
   };
 
